@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guessing Number Game</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh; /* เต็มจอแนวตั้ง */
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+  <script>
+    // ฟังก์ชันสำหรับเริ่มเกม
+    function startGame() {
+      let playAgain = true;
+
+      while (playAgain) {
+        // สุ่มตัวเลข 0–10
+        let randomNumber = Math.floor(Math.random() * 11);
+        let guess = null;
+
+        // วนให้ผู้เล่นเดาจนกว่าจะถูก
+        while (guess !== randomNumber) {
+          guess = parseInt(prompt("Guess a number between 0 and 10:"));
+
+          if (isNaN(guess)) {
+            alert("Please enter a valid number!");
+            continue;
+          }
+
+          if (guess === randomNumber) {
+            alert("Yeah, you guessed it!");
+            break;
+          } else if (guess < randomNumber) {
+            alert("Too low, try again.");
+          } else if (guess > randomNumber) {
+            alert("Too high, try again.");
+          }
+        }
+
+        // ถามว่าผู้เล่นจะเล่นต่อไหม
+        let response = prompt("Do you want to play again? (yes/no)");
+        if (response.toLowerCase() !== "yes") {
+          playAgain = false;
+          alert("Thanks for playing! Goodbye.");
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+  <h2>Guessing Number Game</h2>
+  <button onclick="startGame()">Start Game</button>
+</body>
+</html>
